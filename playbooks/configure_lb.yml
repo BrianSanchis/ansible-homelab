@@ -1,0 +1,5 @@
+---
+- name: Configurer le load balancer nginx
+  hosts: loadbalancer
+  roles:
+    - nginx_lb

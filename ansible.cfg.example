@@ -1,0 +1,9 @@
+[defaults]
+inventory       = inventory/hosts.yml
+remote_user     = your_user
+host_key_checking = True
+interpreter_python = /usr/bin/python3
+roles_path         = roles
+
+[ssh_connection]
+# ssh_args = -o StrictHostKeyChecking=no  # à activer uniquement en lab

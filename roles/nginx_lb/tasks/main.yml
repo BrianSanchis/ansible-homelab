@@ -1,0 +1,23 @@
+---
+- name: Installer nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Supprimer la config par défaut
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Déployer la config load balancer
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-enabled/load_balancer.conf
+  notify: Recharger nginx
+
+- name: S'assurer que nginx est démarré
+  service:
+    name: nginx
+    state: started
+    enabled: true

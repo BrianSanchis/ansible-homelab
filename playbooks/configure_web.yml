@@ -1,0 +1,26 @@
+---
+- name: Configurer les serveurs web
+  hosts: webservers
+  tasks:
+    - name: Installer nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Déployer une page de test
+      copy:
+        dest: /var/www/html/index.html
+        content: |
+          <html>
+            <body>
+              <h1>Serveur : {{ inventory_hostname }}</h1>
+              <p>IP : {{ ansible_host }}</p>
+            </body>
+          </html>
+
+    - name: Démarrer nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
